@@ -166,7 +166,7 @@ export function useBreakBuddy(memberId) {
         targetId,
         {
           status: 'ordered',
-          order: { menuItem: { _id: item._id, name: item.name, emoji: item.emoji }, note: note ?? '' },
+          order: { menuItem: { _id: item._id, name: item.name, emoji: item.emoji, price: item.price ?? 0 }, note: note ?? '' },
         },
         () => api.placeOrder({ memberId: targetId, menuItemId, sugarLevel, note })
       );

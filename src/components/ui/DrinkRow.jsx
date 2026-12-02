@@ -1,5 +1,6 @@
 import { Check } from 'lucide-react';
 import { iconForDrink } from '../../utils/iconForDrink.js';
+import { formatPrice } from '../../utils/price.js';
 
 export function DrinkRow({ item, selected, onSelect, index = 0, disabled = false }) {
   const Icon = iconForDrink(item.name);
@@ -28,6 +29,9 @@ export function DrinkRow({ item, selected, onSelect, index = 0, disabled = false
         <span className="block text-base font-bold text-ink">{item.name}</span>
         {item.description && <span className="block text-[13px] text-muted">{item.description}</span>}
       </span>
+      {item.price > 0 && (
+        <span className="shrink-0 text-sm font-bold text-ink tabular-nums">{formatPrice(item.price)}</span>
+      )}
       <span
         className={`flex items-center justify-center w-6 h-6 rounded-full shrink-0 border-2 transition-colors duration-150 ${
           selected ? 'bg-accent border-accent text-accent-on' : 'border-line'

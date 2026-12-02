@@ -4,7 +4,7 @@ import { Bean, Coffee, Leaf, Milk, Nut } from 'lucide-react';
 const RULES = [
   [/black/, Bean],
   [/badam|almond/, Nut],
-  [/milk/, Milk],
+  [/milk|horlicks|boost/, Milk],
   [/tea|chai/, Leaf],
   [/coffee|espresso|latte/, Coffee],
 ];

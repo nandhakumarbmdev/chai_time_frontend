@@ -1,3 +1,5 @@
+import { formatPrice, totalAmount } from './price.js';
+
 /** Generates a nicely formatted WhatsApp/clipboard summary */
 export function formatSummary(tally) {
   if (!tally) return '';
@@ -13,11 +15,14 @@ export function formatSummary(tally) {
   if (drinks && drinks.length > 0) {
     lines.push('*Drinks:*');
     for (const d of drinks) {
-      lines.push(`  ${d.menuItem.emoji} ${d.menuItem.name}: ${d.total}`);
+      const cost = d.menuItem.price ? ` × ${formatPrice(d.menuItem.price)} = ${formatPrice(d.menuItem.price * d.total)}` : '';
+      lines.push(`  ${d.menuItem.emoji} ${d.menuItem.name}: ${d.total}${cost}`);
     }
     lines.push('');
     const totalOrdered = counts?.ordered || drinks.reduce((sum, d) => sum + d.total, 0);
     lines.push(`*Total: ${totalOrdered}*`);
+    const amount = totalAmount(drinks);
+    if (amount) lines.push(`*Amount: ${formatPrice(amount)}*`);
   }
 
   // Skipping

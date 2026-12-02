@@ -1,4 +1,5 @@
 import { Skeleton } from './Primitives.jsx';
+import { formatPrice, totalAmount } from '../utils/price.js';
 
 function Stat({ label, value }) {
   return (
@@ -36,6 +37,7 @@ export function ShopSummary({ tally, session, loading }) {
 
   const final = Boolean(session?.pastCutoff);
   const groups = [...drinks].sort((a, b) => b.total - a.total);
+  const amount = totalAmount(drinks);
 
   return (
     <div className="card p-4 space-y-4">
@@ -59,7 +61,14 @@ export function ShopSummary({ tally, session, loading }) {
             <div key={d.menuItem._id}>
               <div className="flex items-center gap-3">
                 <span className="text-2xl">{d.menuItem.emoji}</span>
-                <span className="flex-1 font-semibold text-ink">{d.menuItem.name}</span>
+                <span className="flex-1 min-w-0">
+                  <span className="block font-semibold text-ink">{d.menuItem.name}</span>
+                  {d.menuItem.price > 0 && (
+                    <span className="block text-xs text-muted tabular-nums">
+                      {d.total} × {formatPrice(d.menuItem.price)} = {formatPrice(d.menuItem.price * d.total)}
+                    </span>
+                  )}
+                </span>
                 <span className="text-2xl font-bold text-ink tabular-nums">{d.total}</span>
               </div>
             </div>
@@ -71,6 +80,13 @@ export function ShopSummary({ tally, session, loading }) {
         <span className="font-bold text-ink">Total drinks</span>
         <span className="text-2xl font-bold text-ink tabular-nums">{ordered.length}</span>
       </div>
+
+      {amount > 0 && (
+        <div className="flex items-center justify-between">
+          <span className="font-bold text-ink">Total amount</span>
+          <span className="text-2xl font-bold text-ink tabular-nums">{formatPrice(amount)}</span>
+        </div>
+      )}
 
       <div className="space-y-1">
         <NameList label={final ? 'No response' : 'Pending'} members={pending} />

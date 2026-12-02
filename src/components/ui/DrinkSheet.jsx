@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Check, X } from 'lucide-react';
 import { iconForDrink } from '../../utils/iconForDrink.js';
+import { formatPrice } from '../../utils/price.js';
 
 /** Bottom sheet for editing one member's order. Picking a drink saves and closes. */
 export function DrinkSheet({ member, menu, saving, onPick, onClear, onClose }) {
@@ -57,7 +58,10 @@ export function DrinkSheet({ member, menu, saving, onPick, onClear, onClose }) {
                 style={{ borderRadius: 'var(--radius-2)' }}
               >
                 {selected ? <Check size={18} strokeWidth={3} /> : <Icon size={18} strokeWidth={1.8} />}
-                <span className="truncate">{item.name}</span>
+                <span className="truncate flex-1">{item.name}</span>
+                {item.price > 0 && (
+                  <span className={`shrink-0 text-xs tabular-nums ${selected ? '' : 'text-muted'}`}>{formatPrice(item.price)}</span>
+                )}
               </motion.button>
             );
           })}

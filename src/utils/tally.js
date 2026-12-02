@@ -9,7 +9,7 @@ export function deriveTally(members) {
       const item = m.order?.menuItem;
       if (item) {
         const entry = drinkMap.get(item._id) ?? {
-          menuItem: { _id: item._id, name: item.name, emoji: item.emoji },
+          menuItem: { _id: item._id, name: item.name, emoji: item.emoji, price: item.price ?? 0 },
           total: 0,
         };
         entry.total += 1;
