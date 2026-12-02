@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Check, Coffee } from 'lucide-react';
-import { iconForDrink } from '../../utils/iconForDrink.js';
+import { iconForDrink } from '../../utils/iconForDrink.jsx';
 
 const PILL = {
   ordered: 'bg-accent-soft border-transparent text-ink',

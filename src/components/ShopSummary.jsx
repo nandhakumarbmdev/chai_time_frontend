@@ -1,5 +1,6 @@
 import { Skeleton } from './Primitives.jsx';
 import { formatPrice, totalAmount } from '../utils/price.js';
+import { emojiForDrink } from '../utils/drinkEmoji.js';
 
 function Stat({ label, value }) {
   return (
@@ -60,7 +61,7 @@ export function ShopSummary({ tally, session, loading }) {
           return (
             <div key={d.menuItem._id}>
               <div className="flex items-center gap-3">
-                <span className="text-2xl">{d.menuItem.emoji}</span>
+                <span className="text-2xl">{emojiForDrink(d.menuItem.name, d.menuItem.emoji)}</span>
                 <span className="flex-1 min-w-0">
                   <span className="block font-semibold text-ink">{d.menuItem.name}</span>
                   {d.menuItem.price > 0 && (

@@ -1,5 +1,5 @@
 import { Check } from 'lucide-react';
-import { iconForDrink } from '../../utils/iconForDrink.js';
+import { iconForDrink } from '../../utils/iconForDrink.jsx';
 
 export function HeroOrderCard({ name, description }) {
   const Icon = iconForDrink(name);

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Check, X } from 'lucide-react';
-import { iconForDrink } from '../../utils/iconForDrink.js';
+import { iconForDrink } from '../../utils/iconForDrink.jsx';
 import { formatPrice } from '../../utils/price.js';
 
 /** Bottom sheet for editing one member's order. Picking a drink saves and closes. */

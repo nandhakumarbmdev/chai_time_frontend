@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Skeleton } from './Primitives.jsx';
+import { emojiForDrink } from '../utils/drinkEmoji.js';
 
 const STATUS_CONFIG = {
   ordered: { label: 'Ordered', bg: 'bg-green-100 dark:bg-green-900/30', dot: 'bg-green-500', text: 'text-green-700 dark:text-green-400' },
@@ -51,7 +52,7 @@ export function TeamStatus({ members, loading }) {
             {/* Order detail */}
             {m.status === 'ordered' && m.order?.menuItem && (
               <span className="text-xs text-tea-600 dark:text-tea-400 flex items-center gap-1">
-                {m.order.menuItem.emoji} {m.order.menuItem.name}
+                {emojiForDrink(m.order.menuItem.name, m.order.menuItem.emoji)} {m.order.menuItem.name}
               </span>
             )}
 

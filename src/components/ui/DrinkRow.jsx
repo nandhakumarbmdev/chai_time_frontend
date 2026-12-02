@@ -1,5 +1,5 @@
 import { Check } from 'lucide-react';
-import { iconForDrink } from '../../utils/iconForDrink.js';
+import { iconForDrink } from '../../utils/iconForDrink.jsx';
 import { formatPrice } from '../../utils/price.js';
 
 export function DrinkRow({ item, selected, onSelect, index = 0, disabled = false }) {

@@ -1,4 +1,5 @@
 import { formatPrice, totalAmount } from './price.js';
+import { emojiForDrink } from './drinkEmoji.js';
 
 /** Generates a nicely formatted WhatsApp/clipboard summary */
 export function formatSummary(tally) {
@@ -16,7 +17,7 @@ export function formatSummary(tally) {
     lines.push('*Drinks:*');
     for (const d of drinks) {
       const cost = d.menuItem.price ? ` × ${formatPrice(d.menuItem.price)} = ${formatPrice(d.menuItem.price * d.total)}` : '';
-      lines.push(`  ${d.menuItem.emoji} ${d.menuItem.name}: ${d.total}${cost}`);
+      lines.push(`  ${emojiForDrink(d.menuItem.name, d.menuItem.emoji)} ${d.menuItem.name}: ${d.total}${cost}`);
     }
     lines.push('');
     const totalOrdered = counts?.ordered || drinks.reduce((sum, d) => sum + d.total, 0);
