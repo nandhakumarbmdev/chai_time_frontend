@@ -3,14 +3,17 @@ const BASE = import.meta.env.VITE_API_URL || '';
 // Generous: a cold-started Render instance can take ~30s to wake up
 const TIMEOUT_MS = 30_000;
 
-async function once(method, path, body) {
+async function once(method, path, body, password) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
   let res;
   try {
     res = await fetch(`${BASE}${path}`, {
       method,
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        ...(password && { Authorization: `Bearer ${password}` }),
+      },
       body: body ? JSON.stringify(body) : undefined,
       signal: ctrl.signal,
     });
@@ -35,9 +38,9 @@ async function once(method, path, body) {
   return data;
 }
 
-async function req(method, path, body) {
+async function req(method, path, body, password) {
   try {
-    return await once(method, path, body);
+    return await once(method, path, body, password);
   } catch (err) {
     // Reads are safe to retry once on a network failure or a 5xx
     if (method === 'GET' && (err.network || err.status >= 500)) return once(method, path, body);
@@ -52,6 +55,10 @@ export const api = {
   getMembers: () => req('GET', '/api/members'),
   createMember: (name) => req('POST', '/api/members', { name }),
   getMenu: () => req('GET', '/api/menu'),
+  unlockMenu: (password) => req('POST', '/api/menu/unlock', undefined, password),
+  createMenuItem: (password, body) => req('POST', '/api/menu', body, password),
+  updateMenuItem: (password, id, body) => req('PATCH', `/api/menu/${id}`, body, password),
+  deleteMenuItem: (password, id) => req('DELETE', `/api/menu/${id}`, undefined, password),
   placeOrder: (body) => req('POST', '/api/orders', body),
   skipOrder: (memberId) => req('POST', '/api/orders/skip', { memberId }),
   cancelOrder: (memberId) =>

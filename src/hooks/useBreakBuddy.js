@@ -48,23 +48,29 @@ export function useBreakBuddy(memberId) {
     commit(data.members);
   }, [commit]);
 
+  const refreshMenu = useCallback(async () => {
+    const data = await api.getMenu();
+    menuRef.current = data.items;
+    setMenu(data.items);
+  }, []);
+
+  /** After a menu edit, totals need the new names and prices too */
+  const reloadMenu = useCallback(
+    () => Promise.all([refreshMenu(), refreshTally()]).catch(() => {}),
+    [refreshMenu, refreshTally]
+  );
+
   const fetchAll = useCallback(async () => {
     // Independent requests: the list renders as soon as the tally and menu are in
     api.getToday().then((d) => setSession(d.session)).catch(() => {});
     try {
-      await Promise.all([
-        refreshTally(),
-        api.getMenu().then((d) => {
-          menuRef.current = d.items;
-          setMenu(d.items);
-        }),
-      ]);
+      await Promise.all([refreshTally(), refreshMenu()]);
     } catch (err) {
       toast.error(err.message || 'Failed to load data');
     } finally {
       setLoading(false);
     }
-  }, [refreshTally]);
+  }, [refreshTally, refreshMenu]);
 
   // Initial load
   useEffect(() => {
@@ -85,11 +91,13 @@ export function useBreakBuddy(memberId) {
 
     let hasConnected = false;
     const resync = () => refreshTally().catch(() => {});
+    // Menu events missed while offline or in the background are not replayed either
+    const resyncAll = () => reloadMenu();
 
     const onConnect = () => {
       setConnected(true);
       // Events missed while offline are never replayed, so reconcile after a reconnect
-      if (hasConnected) resync();
+      if (hasConnected) resyncAll();
       hasConnected = true;
     };
     const onDisconnect = () => setConnected(false);
@@ -102,23 +110,25 @@ export function useBreakBuddy(memberId) {
         resync(); // unknown member (e.g. just added): fall back to a fetch
       }
     };
-    const onVisible = () => document.visibilityState === 'visible' && resync();
+    const onVisible = () => document.visibilityState === 'visible' && resyncAll();
 
     socket.on('connect', onConnect);
     socket.on('disconnect', onDisconnect);
     socket.on('order:update', onUpdate);
-    window.addEventListener('online', resync);
+    socket.on('menu:update', reloadMenu);
+    window.addEventListener('online', resyncAll);
     document.addEventListener('visibilitychange', onVisible);
 
     return () => {
       socket.off('connect', onConnect);
       socket.off('disconnect', onDisconnect);
       socket.off('order:update', onUpdate);
-      window.removeEventListener('online', resync);
+      socket.off('menu:update', reloadMenu);
+      window.removeEventListener('online', resyncAll);
       document.removeEventListener('visibilitychange', onVisible);
       socket.disconnect();
     };
-  }, [refreshTally, commit]);
+  }, [refreshTally, reloadMenu, commit]);
 
   const tally = useMemo(() => (members ? deriveTally(members) : null), [members]);
 
@@ -202,6 +212,7 @@ export function useBreakBuddy(memberId) {
     skipOrder,
     cancelOrder,
     getYesterday,
+    reloadMenu,
     refresh: fetchAll,
   };
 }
