@@ -66,7 +66,7 @@ export function MemberOrderRow({ member, isYou = false, saving = false, onOpen, 
             transition={{ type: 'spring', stiffness: 520, damping: 30 }}
             className={`mt-1 inline-flex max-w-full items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-bold leading-4 ${PILL[member.status] ?? PILL.pending}`}
           >
-            <Icon size={12} strokeWidth={2} className="shrink-0" aria-hidden="true" />
+            <Icon size={chosen ? 16 : 12} strokeWidth={2} className="shrink-0" aria-hidden="true" />
             <span className="truncate">{caption}</span>
           </motion.span>
         </span>

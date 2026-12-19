@@ -57,7 +57,7 @@ export function DrinkSheet({ member, menu, saving, onPick, onClear, onClose }) {
                   ${selected ? 'bg-accent text-accent-on border-accent' : 'bg-surface text-ink border-line hover:bg-surface-2'}`}
                 style={{ borderRadius: 'var(--radius-2)' }}
               >
-                {selected ? <Check size={18} strokeWidth={3} /> : <Icon size={18} strokeWidth={1.8} />}
+                {selected ? <Check size={18} strokeWidth={3} /> : <Icon size={22} />}
                 <span className="truncate flex-1">{item.name}</span>
                 {item.price > 0 && (
                   <span className={`shrink-0 text-xs tabular-nums ${selected ? '' : 'text-muted'}`}>{formatPrice(item.price)}</span>

@@ -142,7 +142,7 @@ export function MenuEditor({ menu, password, onChange, onWrongPassword, onDone }
           const Icon = iconForDrink(item.name);
           return (
             <button key={item._id} type="button" onClick={() => open(item)} className={`${TILE} border-line`} style={{ borderRadius: 'var(--radius-2)' }}>
-              <Icon size={18} strokeWidth={1.8} />
+              <Icon size={22} />
               <span className="truncate flex-1">{item.name}</span>
               <span className="shrink-0 text-xs tabular-nums text-muted">{formatPrice(item.price)}</span>
             </button>
